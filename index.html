@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой сайт</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Первый экран */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            animation: fadeIn 2s ease-out;
+        }
+
+        /* Секции с контентом */
+        .section {
+            padding: 100px 0;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease-out;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-content {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .section p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* Технологии */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .tech-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .tech-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .tech-item h3 {
+            font-size: 1.8rem;
+            margin: 20px 0;
+        }
+
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        /* Анимации */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Первый экран -->
+        <section class="hero">
+            <h1>Ну да, мой сайт и что?</h1>
+            <p>Прокрутите вниз, чтобы увидеть больше</p>
+        </section>
+
+        <!-- Секции с информацией -->
+        <section class="section">
+            <div class="section-content">
+                <h2>Этот сайт создан с помощью современных технологий</h2>
+                <p>Я использовал передовые подходы веб-разработки, чтобы создать этот красивый и функциональный сайт с плавными анимациями.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-content">
+                <h2>Технологии, которые я применил</h2>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <div class="icon">🌐</div>
+                        <h3>HTML5</h3>
+                        <p>Семантическая разметка для лучшей структуры и доступности</p>
+                    </div>
+                    <div class="tech-item">
+                        <div class="icon">🎨</div>
+                        <h3>CSS3</h3>
+                        <p>Современные стили, анимации и адаптивный дизайн</p>
+                    </div>
+                    <div class="tech-item">
+                        <div class="icon">⚡</div>
+                        <h3>JavaScript</h3>
+                        <p>Интерактивность и плавные анимации при скролле</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-content">
+                <h2>Почему это важно?</h2>
+                <p>Современный веб-дизайн требует не только визуальной привлекательности, но и плавного взаимодействия с пользователем. Анимации при скролле создают впечатление живой, динамичной страницы, которая реагирует на действия посетителя.</p>
+                <p>Использование HTML, CSS и JavaScript в комбинации позволяет создавать действительно впечатляющие веб-проекты, которые выделяются среди обычных сайтов.</p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Функция для проверки, находится ли элемент в области видимости
+        function isInViewport(element) {
+            const rect = element.getBoundingClientRect();
+            return (
+                rect.top <= (window.innerHeight || document.documentElement.clientHeight) * 0.9 &&
+                rect.bottom >= 0
+            );
+        }
+
+        // Функция для обработки прокрутки
+        function handleScroll() {
+            const sections = document.querySelectorAll('.section');
+            
+            sections.forEach(section => {
+                if (isInViewport(section)) {
+                    section.classList.add('visible');
+                }
+            });
+        }
+
+        // Добавляем обработчик события прокрутки
+        window.addEventListener('scroll', handleScroll);
+        
+        // Вызываем сразу при загрузке, чтобы проверить видимые элементы
+        window.addEventListener('load', handleScroll);
+    </script>
+</body>
+</html>
